@@ -1,0 +1,104 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-barlow-condensed), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-barlow-condensed), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* GYMARK Brand Tokens */
+  --color-gym-black: #080808;
+  --color-gym-surface: #151515;
+  --color-gym-surface-raised: #202020;
+  --color-gym-red: #e21b2d;
+  --color-gym-red-dark: #a90f1e;
+  --color-gym-white: #f5f5f5;
+  --color-gym-muted: #a7a7a7;
+  --color-gym-divider: #333333;
+
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+}
+
+:root {
+  --background: #080808;
+  --foreground: #f5f5f5;
+  --card: #151515;
+  --card-foreground: #f5f5f5;
+  --popover: #151515;
+  --popover-foreground: #f5f5f5;
+  --primary: #e21b2d;
+  --primary-foreground: #f5f5f5;
+  --secondary: #202020;
+  --secondary-foreground: #f5f5f5;
+  --muted: #1a1a1a;
+  --muted-foreground: #a7a7a7;
+  --accent: #202020;
+  --accent-foreground: #f5f5f5;
+  --destructive: #e21b2d;
+  --border: #2a2a2a;
+  --input: #222222;
+  --ring: #e21b2d;
+  --radius: 0.5rem;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    @apply scroll-smooth bg-gym-black text-gym-white font-sans;
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-gym-black text-gym-white antialiased overflow-x-hidden;
+  }
+}
+
+.font-display-italic {
+  font-family: var(--font-barlow-condensed), ui-sans-serif, system-ui, sans-serif;
+  font-style: italic;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+.gym-cta-glow {
+  box-shadow: 0 0 24px rgba(226, 27, 45, 0.32);
+}
+
+.gym-cta-glow:hover {
+  box-shadow: 0 0 32px rgba(226, 27, 45, 0.5);
+}
+
+.gym-noise-overlay {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 0);
+  background-size: 20px 20px;
+}
